@@ -1,6 +1,6 @@
 // Nội dung riêng của từng trang sản phẩm. Khung chung nằm ở hàm trangSanPham trong trang.mjs.
 // Nguồn: nhãn và mô tả trong ho-so-san-pham.md. Giá, tên và số đã bán lấy từ san-pham.mjs.
-const pha = '/kien-thuc/cach-pha-la-tam-dao-do/', so = '/kien-thuc/la-tam-tui-loc-hay-nuoc-cot/';
+const pha = '/blog/cach-pha-la-tam-dao-do/', so = '/blog/la-tam-tui-loc-hay-nuoc-cot/';
 const khongThayThuoc = 'không thay thuốc hay việc khám sau sinh.';
 
 export const chiTiet = [
@@ -16,7 +16,8 @@ export const chiTiet = [
     luuY: ['Ai nên hỏi bác sĩ trước?', ['Người có bệnh tim mạch hoặc cao huyết áp.', 'Mẹ sinh mổ hoặc còn vết khâu chưa lành.', 'Người từng dị ứng với một trong các nguyên liệu trên.'], `Đang tắm mà thấy lâng lâng, chóng mặt hay ngứa rát thì dừng ngay. Đây là sản phẩm để tắm, ${khongThayThuoc}`],
     hoi: [['Một gói tắm được mấy lần?', 'Khoảng 7 lần nếu mỗi lần dùng 2 túi, 5 lần nếu mỗi lần dùng 3 túi.'],
       ['Nên chọn lá tắm hay nước cốt?', `Lá tắm phải đun 5 đến 10 phút trước khi dùng. Nước cốt không cần đun, pha 100ml với khoảng 30 lít nước ấm. Xem <a href="${so}">bảng so sánh hai loại</a>.`],
-      ['Túi lọc đã đun có dùng lại được không?', 'Mỗi túi nên dùng cho một lần tắm. Túi đã ướt để lâu dễ bị mốc.']],
+      ['Túi lọc đã đun có dùng lại được không?', 'Mỗi túi nên dùng cho một lần tắm. Túi đã ướt để lâu dễ bị mốc.'],
+      ['Vì sao mỗi nơi bán ghi thành phần khác nhau?', 'Lá tắm Dao Đỏ không có công thức chung, mỗi nơi phối một kiểu. Xem <a href="/blog/la-tam-dao-do-gom-nhung-la-gi/">lá tắm Dao Đỏ gồm những lá gì</a>.']],
     cung: ['nuoc-cot', 'la-xong', 'cot-gung-nghe', 'tra-vang'] },
 
   { id: 'nuoc-cot', h1: 'Nước cốt lá tắm Dao&nbsp;Đỏ', nut: 'Đặt nước cốt',
@@ -44,10 +45,10 @@ export const chiTiet = [
     cachDung: ['Cách thoa cốt gừng nghệ', [['Lắc và thấm', 'Lắc đều chai, rót lượng vừa đủ ra bát rồi thấm bằng khăn mềm.'], ['Thoa một lớp mỏng', 'Lau nhẹ lên tay, chân, lưng, bụng. Chừa vết mổ và vùng núm ti.'], ['Massage nhẹ', 'Xoa bóp nhẹ tay cho cốt thấm đều. Khi cần thì tắm lại cho sạch màu nghệ.']]],
     thanhPhan: ['Trong chai có gì?', 'Bốn nguyên liệu chính:', ['Gừng', 'Nghệ', 'Hạt gấc', 'Gạo']],
     luuY: ['Vùng nào cần tránh?', ['Vết mổ, vết khâu và vùng da đang trầy xước.', 'Núm ti và vùng quanh núm ti, để bé không nuốt phải khi bú.', 'Mắt, mặt và cổ. Da mặt có <a href="/san-pham/cot-nghe-hat-gac-cho-mat/">loại cốt nghệ riêng</a>.'], `Gừng có thể gây nóng rát. Lần đầu, thoa thử một vùng nhỏ ở cánh tay và chờ một ngày. Thấy rát, đỏ hoặc ngứa thì rửa sạch và ngừng dùng. Đây là sản phẩm dùng ngoài da, ${khongThayThuoc}`],
-    hoi: [['Sau sinh bao lâu thì thoa được?', 'Shop hướng dẫn mẹ bắt đầu thoa sau khi từ viện về. Nếu sinh mổ, tránh hẳn vùng vết mổ và hỏi nơi bạn sinh trước khi dùng.'],
+    hoi: [['Sau sinh bao lâu thì thoa được?', 'Mỗi mẹ hồi phục khác nhau, nên hãy hỏi nơi bạn sinh trước khi dùng, nhất là khi sinh mổ. Khi thoa, tránh hẳn vết mổ và vết khâu.'],
       ['Thoa xong có bị vàng da, dính quần áo không?', 'Nghệ có màu nên da có thể vàng nhẹ cho tới khi tắm. Hãy mặc đồ tối màu và lót khăn khi thoa.'],
       ['Có pha vào nước tắm được không?', 'Được. Lắc đều chai rồi pha một ít vào chậu nước ấm. Chưa rõ lượng hợp với chậu của bạn thì nhắn shop.'],
-      ['Hạ thổ là gì?', 'Là cách ủ truyền thống: nguyên liệu được cho vào vật đựng kín rồi chôn dưới đất một thời gian. Loại này được hạ thổ 6 tháng.']],
+      ['Hạ thổ là gì?', 'Là cách ủ truyền thống: nguyên liệu được cho vào vật đựng kín rồi chôn dưới đất một thời gian. Loại này được hạ thổ 6 tháng. Xem <a href="/blog/cot-gung-nghe-ha-tho-la-gi/">cốt gừng nghệ khác rượu gừng nghệ thế nào</a>.']],
     cung: ['la-tam-dao-do', 'la-xong', 'nuoc-cot', 'tra-vang'] },
 
   { id: 'la-xong', h1: 'Lá xông sau sinh', nut: 'Đặt lá xông',
@@ -60,25 +61,26 @@ export const chiTiet = [
     cachDung: ['Cách xông lá', [['Đun lá', 'Tắm trước. Cho nửa gói vào 2 đến 3 lít nước, đun thật sôi.'], ['Xông', 'Đặt nồi ở chỗ kín gió, thật vững. Trùm chăn mỏng hoặc ngồi trong lều, xông tối đa 20 phút.'], ['Lau khô', 'Lau mồ hôi, mặc ấm và uống một cốc nước ấm. Không tắm lại ngay.']]],
     thanhPhan: ['Trong gói có gì?', 'Các loại ghi trên nhãn, kèm một số thảo mộc gia truyền. Nếu bạn hay dị ứng, hỏi shop trước khi mua.', ['Bạc hà', 'Hương nhu tím', 'Sả', 'Lá chanh', 'Đinh lăng', 'Bạch chỉ', 'Vỏ bưởi, lá bưởi', 'Lá ổi', 'Gừng', 'Cỏ máu', 'Ngải cứu', 'Hoa hồi']],
     luuY: ['Khi nào không nên xông?', ['Vừa ăn no, đang say hoặc đang sốt cao.', 'Vết mổ hoặc vết khâu chưa lành, hoặc còn ra nhiều máu.', 'Đang mang thai, có bệnh tim mạch hoặc huyết áp: hỏi bác sĩ trước.'], `Hơi nước và nồi nước sôi có thể gây bỏng. Ngồi cách nồi một khoảng, mở chăn từ từ và không để trẻ nhỏ lại gần. Thấy chóng mặt, khó thở thì ra ngoài ngay. Xông lá ${khongThayThuoc}`],
-    hoi: [['Sinh xong bao lâu thì xông được?', 'Nhãn ghi sau 5 đến 7 ngày với mẹ sinh thường, sau 7 đến 10 ngày với mẹ sinh mổ. Mỗi người hồi phục khác nhau, nên hỏi nơi bạn sinh trước lần xông đầu tiên.'],
+    hoi: [['Sinh xong bao lâu thì xông được?', 'Nhãn ghi sau 5 đến 7 ngày với mẹ sinh thường, sau 7 đến 10 ngày với mẹ sinh mổ. Mỗi người hồi phục khác nhau, nên hỏi nơi bạn sinh trước lần xông đầu tiên. Xem <a href="/blog/sinh-mo-bao-lau-thi-xong-duoc/">những điều cần kiểm tra nếu sinh mổ</a>.'],
       ['Mỗi tuần xông mấy lần?', 'Không quá 3 lần một tuần. Người mới sinh còn yếu thì xông ít lần và ngắn hơn, có người nhà ở gần.'],
       ['Người không ở cữ có dùng được không?', 'Được, cách đun như trên. Lưu ý những trường hợp không nên xông ở phần trên.'],
       ['Gói này có dùng để xông vùng kín không?', 'Không. Gói này để xông hơi toàn thân.']],
     cung: ['la-tam-dao-do', 'nuoc-cot', 'cot-gung-nghe', 'tra-vang'] },
 
-  { id: 'tra-vang', h1: 'Chè vằng sẻ túi lọc', nut: 'Đặt chè vằng',
-    tieuDe: 'Chè vằng sẻ túi lọc 40, 120 túi | Thảo Mộc Nam Phú', tenSchema: 'Chè vằng sẻ túi lọc',
-    moTa: 'Chè vằng sẻ Hòa Bình túi lọc, có cỏ ngọt nên dễ uống. Xem giá từng gói, cách pha, mỗi ngày uống mấy túi và ai không nên uống.',
+  { id: 'tra-vang', h1: 'Trà vằng sẻ túi lọc', nut: 'Đặt trà vằng',
+    tieuDe: 'Trà vằng sẻ túi lọc 40, 120 túi | Thảo Mộc Nam Phú', tenSchema: 'Trà vằng sẻ túi lọc',
+    moTa: 'Trà vằng sẻ Hòa Bình túi lọc, có cỏ ngọt nên dễ uống. Xem giá từng gói, cách pha, mỗi ngày uống mấy túi và ai không nên uống.',
     moTaSchema: 'Trà túi lọc gồm chè vằng sẻ Hòa Bình và cỏ ngọt. Ủ 1 túi với 300ml nước nóng khoảng 10 phút.',
-    anh: [['tra-vang-tui-giay', 645, 845, 'Túi giấy chè vằng sẻ và các túi lọc bày phía trước'], ['tra-vang-tui-loc', 593, 338, 'Các túi lọc chè vằng sẻ màu trắng đặt trên lá khô']],
-    dan: 'Chè vằng sẻ Hòa Bình phối cỏ ngọt, chia sẵn túi lọc. Thả 1 túi vào cốc nước nóng, chờ 10 phút là uống được. Khách mua hay nhận xét trà có vị ngọt nhẹ.',
+    anh: [['tra-vang-tui-giay', 645, 845, 'Túi giấy trà vằng sẻ và các túi lọc bày phía trước'], ['tra-vang-tui-loc', 593, 338, 'Các túi lọc trà vằng sẻ màu trắng đặt trên lá khô']],
+    dan: 'Trà vằng sẻ (trên túi ghi chè vằng sẻ) từ Hòa Bình phối cỏ ngọt, chia sẵn túi lọc. Thả 1 túi vào cốc nước nóng, chờ 10 phút là uống được. Khách mua hay nhận xét trà có vị ngọt nhẹ.',
     thongSo: [['Khối lượng', 'Khoảng 5g mỗi túi lọc'], ['Vùng trồng', 'Hòa Bình'], ['Hạn dùng', '1 năm từ ngày sản xuất'], ['Bảo quản', 'Nơi khô ráo, buộc kín sau khi mở']],
-    cachDung: ['Cách pha chè vằng', [['Ủ trà', 'Thả 1 túi lọc vào khoảng 300ml nước nóng.'], ['Chờ 10 phút', 'Đậy nắp cho trà ra hết vị, rồi vớt túi lọc ra.'], ['Uống ấm', 'Uống trong ngày, không để trà qua đêm.']]],
+    cachDung: ['Cách pha trà vằng', [['Ủ trà', 'Thả 1 túi lọc vào khoảng 300ml nước nóng.'], ['Chờ 10 phút', 'Đậy nắp cho trà ra hết vị, rồi vớt túi lọc ra.'], ['Uống ấm', 'Uống trong ngày, không để trà qua đêm.']]],
     thanhPhan: ['Trong túi có gì?', 'Hai nguyên liệu. Cỏ ngọt tạo vị ngọt nên không cần thêm đường:', ['Chè vằng sẻ Hòa Bình', 'Cỏ ngọt']],
-    luuY: ['Ai không nên uống?', ['<b>Đang mang thai: không uống.</b> Chè vằng chỉ dùng sau khi đã sinh.', 'Huyết áp thấp hoặc đang uống thuốc hạ huyết áp: hỏi bác sĩ trước.', 'Đang uống thuốc theo đơn, hoặc từng dị ứng với chè vằng, cỏ ngọt: hỏi bác sĩ trước.'], 'Uống mà thấy chóng mặt, đau bụng hay nổi mẩn thì ngừng và đi khám nếu không đỡ. Đây là trà thảo mộc, không phải thuốc và không thay việc khám sau sinh.'],
+    luuY: ['Ai không nên uống?', ['<b>Đang mang thai: không uống.</b> Trà vằng chỉ dùng sau khi đã sinh.', 'Huyết áp thấp hoặc đang uống thuốc hạ huyết áp: hỏi bác sĩ trước.', 'Đang uống thuốc theo đơn, hoặc từng dị ứng với trà vằng, cỏ ngọt: hỏi bác sĩ trước.'], 'Uống mà thấy chóng mặt, đau bụng hay nổi mẩn thì ngừng và đi khám nếu không đỡ. Đây là trà thảo mộc, không phải thuốc và không thay việc khám sau sinh.'],
     hoi: [['Mỗi ngày uống mấy túi?', 'Nhãn ghi 4 đến 5 túi một ngày. Lần đầu nên uống 1 đến 2 túi để xem có hợp không, và vẫn uống thêm nước lọc.'],
-      ['Uống chè vằng có nhiều sữa hơn không?', 'Nhiều mẹ uống theo kinh nghiệm dân gian, nhưng shop không hứa trà làm tăng sữa. Cho bé bú thường xuyên và đúng khớp ngậm vẫn là việc chính. Nếu bé tăng cân chậm hoặc mẹ ít sữa, hãy gặp bác sĩ hay người tư vấn sữa mẹ.'],
-      ['Nên mua gói 40 hay 120 túi?', 'Mới uống lần đầu thì chọn 40 túi. Uống 4 túi một ngày thì gói 40 túi được 10 ngày, 120 túi được 30 ngày. Loại 80 túi có giá ưu đãi, bạn nhắn shop để biết giá.']],
+      ['Uống trà vằng có nhiều sữa hơn không?', 'Nhiều mẹ uống theo kinh nghiệm dân gian, nhưng shop không hứa trà làm tăng sữa. Cho bé bú thường xuyên và đúng khớp ngậm vẫn là việc chính. Nếu bé tăng cân chậm hoặc mẹ ít sữa, hãy gặp bác sĩ hay người tư vấn sữa mẹ.'],
+      ['Nên mua gói 40 hay 120 túi?', 'Mới uống lần đầu thì chọn 40 túi. Uống 4 túi một ngày thì gói 40 túi được 10 ngày, 120 túi được 30 ngày. Loại 80 túi có giá ưu đãi, bạn nhắn shop để biết giá.'],
+      ['Vằng sẻ khác vằng trâu thế nào?', 'Vằng sẻ lá nhỏ, vằng trâu lá to. Xem <a href="/blog/che-vang-se-khac-vang-trau/">cách phân biệt và điểm khác với lá ngón</a>.']],
     cung: ['la-tam-dao-do', 'nuoc-cot', 'la-xong', 'cot-gung-nghe'] },
 
   { id: 'ngam-chan', h1: 'Thảo mộc ngâm chân', nut: 'Đặt ngâm chân',
@@ -182,7 +184,7 @@ export const chiTiet = [
     cachDung: ['Cách pha trà', [['Ủ trà', 'Thả 1 túi lọc vào khoảng 300ml nước sôi, đậy nắp.'], ['Chờ 10 đến 15 phút', 'Vớt túi lọc ra. Trà có cỏ ngọt nên không cần thêm đường.'], ['Uống ban ngày', 'Uống khi còn ấm. Nhãn khuyên không uống gần giờ đi ngủ.']]],
     thanhPhan: ['Trong túi có gì?', 'Năm nguyên liệu chính, kèm một số thành phần gia truyền. Nếu bạn đang uống thuốc, hỏi shop danh sách đầy đủ để đưa bác sĩ xem.', ['Giảo cổ lam', 'Lá sen', 'Thìa canh', 'Mướp đắng', 'Cỏ ngọt']],
     luuY: ['Ai không nên uống?', ['<b>Không dùng</b> khi đang mang thai, cho con bú hoặc huyết áp thấp.', '<b>Đang uống thuốc tiểu đường, huyết áp hoặc thuốc chống đông:</b> phải hỏi bác sĩ trước. Uống cùng có thể làm tụt đường huyết, tụt huyết áp hoặc dễ chảy máu.', 'Sắp phẫu thuật, đang dùng thuốc chống thải ghép: không tự uống.', 'Trẻ em: không dùng.'], 'Thấy chóng mặt, run tay, vã mồ hôi thì ngừng và đi khám. Đây là trà thảo mộc, không chữa bệnh và <b>không được dùng thay thuốc</b> bác sĩ đã kê. Đọc thêm <a href="https://tuoitre.vn/tuy-tien-uong-giao-co-lam-nguy-co-gay-tai-bien-nguy-hiem-2024102008324625.htm" target="_blank" rel="noopener">cảnh báo về giảo cổ lam trên Tuổi Trẻ</a>.'],
-    hoi: [['Mẹ sau sinh có uống được không?', 'Không uống khi đang cho con bú. Shop có <a href="/san-pham/che-vang-se-tui-loc/">chè vằng sẻ</a> cho mẹ sau sinh.'],
+    hoi: [['Mẹ sau sinh có uống được không?', 'Không uống khi đang cho con bú. Shop có <a href="/san-pham/tra-vang-se-tui-loc/">trà vằng sẻ</a> cho mẹ sau sinh.'],
       ['Nên mua gói 40 hay 120 túi?', 'Lần đầu nên mua 40 túi để thử vị. Loại 80 túi có giá ưu đãi, bạn nhắn shop để biết giá.'],
       ['Trà có vị thế nào?', 'Mướp đắng và lá sen có vị đắng nhẹ, cỏ ngọt làm dịu bớt. Muốn nhạt hơn thì pha thêm nước hoặc ủ ngắn hơn.']],
     cung: ['ngam-chan', 'muoi-mat', 'cot-nghe-mat', 'cot-gung-tram'] },

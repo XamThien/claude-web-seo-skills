@@ -23,41 +23,79 @@ addEventListener('DOMContentLoaded', () => {
   hop.addEventListener('click', e => { if (e.target === hop) hop.close(); });
   $('#hop-form').addEventListener('submit', e => {
     e.preventDefault();
-    const ma = $('input[name=loai]:checked', hop).value, n = Math.min(Math.max(parseInt($('#hop-sl').value, 10) || 1, 1), 99);
+    const ma = $('input[name=loai]:checked', hop).value, n = soLuong($('#hop-sl'));
     hop.close(); them(ma, n, `${mon.ten}, ${mon.loai.find(l => l[0] === ma)[1]}`);
   });
 
-  // Trang sản phẩm: ?loai=... mở sẵn đúng loại; bấm đặt thì thêm vào đơn, không rời trang.
+  // Nút bớt, thêm số lượng: dùng chung cho hộp chọn loại và trang sản phẩm.
+  const soLuong = o => Math.min(Math.max(parseInt(o.value, 10) || 1, 1), 99);
+  $$('.chon-sl').forEach(k => k.addEventListener('click', e => {
+    const b = e.target.closest('button'), o = $('input', k); if (!b) return;
+    o.value = Math.min(Math.max(soLuong(o) + Number(b.dataset.buoc), 1), 99);
+    o.dispatchEvent(new Event('change', { bubbles: true }));
+  }));
+
+  // Nhóm đang xem có thể nằm ngoài màn hình hẹp: kéo hàng nhóm tới đúng chỗ.
+  const loc = $('.loc'), dang = loc && $('[aria-current]', loc);
+  if (dang) loc.scrollLeft = dang.offsetLeft - loc.offsetLeft - 48;
+
+  // Trang sản phẩm: ?loai=... mở sẵn đúng loại. "Thêm vào đơn" ở lại trang, nút đặt sang trang đặt hàng.
   const chon = $('#chon-loai');
   if (chon) {
-    const ma = new URLSearchParams(location.search).get('loai');
-    $$('input', chon).forEach(i => { if (i.value === ma) i.checked = true; });
+    const ma = new URLSearchParams(location.search).get('loai'), thanh = $('#thanh-mua'), sl = $('#sp-sl');
+    $$('input[type=radio]', chon).forEach(i => { if (i.value === ma) i.checked = true; });
+    const dangChon = () => $('input[type=radio]:checked', chon);
+    const ve = () => {
+      const i = dangChon(), n = soLuong(sl);
+      if (i) { const g = i.parentElement.querySelector('b').textContent; $('b', thanh).textContent = /\d/.test(g) ? g : 'Shop báo giá'; }
+      ve.ten ??= $('span', thanh).textContent;
+      $('span', thanh).textContent = (i ? i.nextElementSibling.textContent : ve.ten) + (n > 1 ? ` × ${n}` : '');
+    };
+    chon.addEventListener('change', ve); ve();
     chon.addEventListener('submit', e => {
+      sl.value = soLuong(sl);
+      if (!e.submitter || !('oLai' in e.submitter.dataset)) return;
       e.preventDefault();
-      const i = $('input:checked', chon);
-      them(i.value, 1, `${$('h1').textContent}, ${i.nextElementSibling.textContent}`);
+      const i = dangChon();
+      them(i ? i.value : chon.elements.them.value, soLuong(sl), i ? `${chon.dataset.ten}, ${i.nextElementSibling.textContent}` : chon.dataset.ten);
     });
+    // Vùng xét kéo dài xuống dưới: chỉ khi nút mua nằm phía trên màn hình mới hiện thanh, kể cả lúc trang nhảy thẳng xuống.
+    new IntersectionObserver(([m]) => { thanh.hidden = m.isIntersecting; }, { rootMargin: '0px 0px 100000px 0px' }).observe($('#nut-mua'));
   }
 
   const luoi = $('#luoi'); if (!luoi) return;
   const bo = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-  const the = $$('.mon', luoi), o = $('#tim'), tuDau = $('#tieu-de-luoi').textContent;
+  const the = $$('.mon', luoi), o = $('#tim'), xep = $('#xep'), tuDau = $('#tieu-de-luoi').textContent;
+  // Giữ từ tìm và cách xếp trên link, để bấm quay lại từ trang sản phẩm không mất.
+  const ghiLink = () => {
+    const q = new URLSearchParams(location.search), dat = (k, v) => v ? q.set(k, v) : q.delete(k);
+    dat('tim', o.value.trim()); dat('xep', xep.value);
+    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+  };
   function tim(tu) {
     const chu = bo(tu).split(/\s+/).filter(Boolean); let n = 0;
-    // Ưu tiên khớp trọn từ ("trà" không ra "tràm"); không có thì mới khớp một phần.
-    const tron = t => chu.every(c => bo(t.dataset.tim).split(' ').includes(c));
-    const khop = the.some(tron) ? tron : t => chu.every(c => bo(t.dataset.tim).includes(c));
+    // Tên trước, từ khóa phụ (nguyên liệu, nhóm) sau; khớp trọn từ trước ("trà" không ra "tràm"), khớp một phần sau.
+    const tron = d => t => { const tu = bo(d(t)).split(/[^a-z0-9]+/); return chu.every(c => tu.includes(c)); }, phan = d => t => chu.every(c => bo(d(t)).includes(c));
+    const ten = t => t.dataset.tim, het = t => `${t.dataset.tim} ${t.dataset.tu}`;
+    const khop = [tron(ten), phan(ten), tron(het), phan(het)].find(k => the.some(k)) || (() => false);
     the.forEach(t => { const co = khop(t); t.hidden = !co; n += co; });
     $('#tieu-de-luoi').textContent = tu ? `${n} sản phẩm cho "${tu}"` : tuDau;
     $('#tieu-de-luoi').classList.toggle('an-chu', !tu); // chỉ hiện khi đang tìm
-    $('#khong-thay').hidden = n > 0; $('#hoi-shop').hidden = Boolean(tu);
+    $('#khong-thay').hidden = n > 0; $('#hoi-shop').hidden = Boolean(tu); $('.xep').hidden = n < 2;
   }
-  $('#form-tim').addEventListener('submit', e => { e.preventDefault(); tim(o.value.trim()); });
-  o.addEventListener('input', () => tim(o.value.trim()));
-  $('#xep').addEventListener('change', e => {
-    const so = { ban: (a, b) => b.dataset.ban - a.dataset.ban, re: (a, b) => a.dataset.gia - b.dataset.gia, dat: (a, b) => b.dataset.gia - a.dataset.gia }[e.target.value];
+  const timLai = () => {
+    tim(o.value.trim()); ghiLink();
+    if (scrollY > 200) scrollTo({ top: 0, behavior: 'instant' }); // đang ở cuối trang vẫn thấy kết quả
+  };
+  const sap = () => {
+    const so = { ban: (a, b) => b.dataset.ban - a.dataset.ban, re: (a, b) => a.dataset.gia - b.dataset.gia, dat: (a, b) => b.dataset.gia - a.dataset.gia }[xep.value];
     (so ? [...the].sort(so) : the).forEach(t => luoi.insertBefore(t, $('#hoi-shop')));
-  });
-  const q = new URLSearchParams(location.search).get('tim');
-  if (q) { o.value = q; tim(q.trim()); }
+  };
+  $('#form-tim').addEventListener('submit', e => { e.preventDefault(); timLai(); o.blur(); }); // blur: đóng bàn phím điện thoại
+  o.addEventListener('input', timLai);
+  $('#bo-tim').addEventListener('click', () => { o.value = ''; timLai(); o.focus(); });
+  xep.addEventListener('change', () => { sap(); ghiLink(); });
+  const q = new URLSearchParams(location.search);
+  if (q.get('xep')) { xep.value = q.get('xep'); if (xep.selectedIndex < 0) xep.value = ''; sap(); }
+  if (q.get('tim')) { o.value = q.get('tim'); tim(o.value.trim()); }
 });

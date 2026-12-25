@@ -1,91 +1,119 @@
 {
   "/": {
     "ngay": "2026-12-25",
-    "dau": "bacc521d73a17aef"
+    "dau": "3ff67581699464b5"
   },
   "/cua-hang/": {
     "ngay": "2026-12-25",
-    "dau": "8423b536d524ada8"
+    "dau": "b3bb1e58c1f1424f"
   },
   "/me-sau-sinh/": {
     "ngay": "2026-12-25",
-    "dau": "fcc1c34a1be1e63b"
+    "dau": "031d0e153e8981a0"
   },
   "/be-va-gia-dinh/": {
     "ngay": "2026-12-25",
-    "dau": "360f669d22f4f4e7"
+    "dau": "b12ca5456b87e854"
   },
   "/cham-soc-phu-nu/": {
     "ngay": "2026-12-25",
-    "dau": "b0dc59ac6ad4a7c1"
+    "dau": "6540dbc5aea17271"
   },
   "/tra-va-lam-dep/": {
     "ngay": "2026-12-25",
-    "dau": "448741f449360b50"
+    "dau": "05d1f2d7718aa0d8"
   },
   "/san-pham/la-tam-dao-do/": {
     "ngay": "2026-12-25",
-    "dau": "59595824aabf22cb"
+    "dau": "8c049c0488cc3e21"
   },
   "/san-pham/nuoc-cot-la-tam-dao-do/": {
     "ngay": "2026-12-25",
-    "dau": "06f3f2bfa43f79e5"
+    "dau": "b775173ca2915b2e"
   },
   "/san-pham/cot-gung-nghe-hat-gac/": {
     "ngay": "2026-12-25",
-    "dau": "1867f2fd2fb809b4"
+    "dau": "a833ce07ad525669"
   },
   "/san-pham/la-xong-sau-sinh/": {
     "ngay": "2026-12-25",
-    "dau": "86db3e55d195270b"
+    "dau": "b7284077c1b8c172"
   },
-  "/san-pham/che-vang-se-tui-loc/": {
+  "/san-pham/tra-vang-se-tui-loc/": {
     "ngay": "2026-12-25",
-    "dau": "75f8e0c246184b25"
+    "dau": "454b075fd41bea8f"
   },
   "/san-pham/thao-moc-ngam-chan/": {
     "ngay": "2026-12-25",
-    "dau": "7f0bca3001967f6f"
+    "dau": "f7f552c12920d13e"
   },
   "/san-pham/thao-duoc-xong-ngam/": {
     "ngay": "2026-12-25",
-    "dau": "ffa79b7aa376ad9e"
+    "dau": "0dc862ff19c8431d"
   },
   "/san-pham/chau-xong-gap-gon/": {
     "ngay": "2026-12-25",
-    "dau": "2a431ccec29047f4"
+    "dau": "7db1d718b85e1c63"
   },
   "/san-pham/cot-gung-tram-khuynh-diep/": {
     "ngay": "2026-12-25",
-    "dau": "9048a980594dfad7"
+    "dau": "95bfac4cfa04bfff"
   },
   "/san-pham/cot-nghe-hat-gac-cho-mat/": {
     "ngay": "2026-12-25",
-    "dau": "62a9eaf71d468e1f"
+    "dau": "b6c21f1dea84fc17"
   },
   "/san-pham/muoi-chuom-mat/": {
     "ngay": "2026-12-25",
-    "dau": "0755c7e882d5c760"
+    "dau": "900d4279ed0ae9f9"
   },
   "/san-pham/tra-giao-co-lam-la-sen/": {
     "ngay": "2026-12-25",
-    "dau": "f4871bf1897398cb"
+    "dau": "d57b0c8e2a9b57ca"
   },
-  "/kien-thuc/": {
+  "/blog/": {
     "ngay": "2026-12-25",
-    "dau": "c2acad4f9c3b36bf"
+    "dau": "a330248df71ce5c4"
   },
-  "/kien-thuc/cach-pha-la-tam-dao-do/": {
+  "/blog/chu-de/la-tam/": {
     "ngay": "2026-12-25",
-    "dau": "f3f97563d14c0927"
+    "dau": "25535bb7ebacd0f3"
   },
-  "/kien-thuc/la-tam-tui-loc-hay-nuoc-cot/": {
+  "/blog/cach-pha-la-tam-dao-do/": {
     "ngay": "2026-12-25",
-    "dau": "6e25a185869ab39d"
+    "dau": "23cbec05a96f1e6a"
+  },
+  "/blog/che-vang-se-khac-vang-trau/": {
+    "ngay": "2026-12-25",
+    "dau": "86cdbd1f8b85d8cb"
+  },
+  "/blog/cot-gung-nghe-ha-tho-la-gi/": {
+    "ngay": "2026-12-25",
+    "dau": "5d8c62d690e2c29d"
+  },
+  "/blog/la-tam-dao-do-gom-nhung-la-gi/": {
+    "ngay": "2026-12-25",
+    "dau": "1fddd5d3b37175d0"
+  },
+  "/blog/la-tam-tui-loc-hay-nuoc-cot/": {
+    "ngay": "2026-12-25",
+    "dau": "0184d68d03600d4f"
+  },
+  "/blog/la-xong-gom-nhung-gi/": {
+    "ngay": "2026-12-25",
+    "dau": "d353ca73237d75ef"
+  },
+  "/blog/sinh-mo-bao-lau-thi-xong-duoc/": {
+    "ngay": "2026-12-25",
+    "dau": "781cd11b68c462da"
+  },
+  "/blog/tam-la-cho-be-khi-nao-nen/": {
+    "ngay": "2026-12-25",
+    "dau": "1c44ea19535598f8"
   },
   "/gioi-thieu/": {
     "ngay": "2026-12-25",
-    "dau": "5f1e1dd8cf1d5e02"
+    "dau": "6585287257063f39"
   },
   "/ban-si-gia-cong/": {
     "ngay": "2026-12-25",
@@ -97,6 +125,6 @@
   },
   "/bao-mat/": {
     "ngay": "2026-12-25",
-    "dau": "20349f5a5f8f3fb9"
+    "dau": "133848a3cf8c6925"
   }
 }

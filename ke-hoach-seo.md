@@ -16,10 +16,10 @@ Dữ liệu: 10 lượt tìm web. **Không có** lượng tìm kiếm, độ kh�
 | cốt gừng nghệ hạ thổ sau sinh | Mua | Meta (Bảo Nhiên), Chiaki, Long Châu | Khá | /san-pham/cot-gung-nghe-hat-gac (đã có) |
 | combo ở cữ sau sinh | Mua | Lazada, Toplist, Chiaki | Khá | /combo/bo-o-cu |
 | lá xông sau sinh | Hỗn hợp | Long Châu áp đảo | Vừa | /san-pham/la-xong-sau-sinh (đã có) |
-| chè vằng sẻ túi lọc | Mua | Long Châu, Trung Tâm Thuốc, Toplist | Vừa | /san-pham/che-vang-se-tui-loc (đã có) |
+| chè vằng sẻ túi lọc | Mua | Long Châu, Trung Tâm Thuốc, Toplist | Vừa | /san-pham/tra-vang-se-tui-loc (đã có) |
 | muối chườm bụng sau sinh | Mua | Toplist, Meta, Long Châu, Vinmec | Vừa, vướng an toàn | /san-pham/muoi-thao-duoc-chuom |
 | túi lọc thảo dược tắm bé | Mua | Chiaki, Long Châu, Pharmacity | Vừa | /san-pham/thao-moc-tam-be |
-| sinh mổ bao lâu thì xông được | Hỏi | Long Châu, Hello Bacsi, Vinmec | Thấp-vừa | /kien-thuc/sinh-mo-bao-lau-thi-xong-duoc |
+| sinh mổ bao lâu thì xông được | Hỏi | Long Châu, Hello Bacsi, Vinmec | Thấp-vừa | /blog/sinh-mo-bao-lau-thi-xong-duoc (đã có) |
 | đi sinh cần chuẩn bị gì | Hỏi | Vinmec, Hello Bacsi, Long Châu, Shopee | Thấp | Làm sau |
 
 ### Kết quả tính trùng
@@ -37,7 +37,7 @@ Dữ liệu: 10 lượt tìm web. **Không có** lượng tìm kiếm, độ kh�
 ├── /combo/bo-o-cu
 ├── /dat-hang              (noindex)
 ├── /ban-si-gia-cong
-├── /kien-thuc/<bài>
+├── /blog/<bài>           chủ đề: /blog/chu-de/<tên>
 └── /gioi-thieu (gồm liên hệ)  /giao-hang-doi-tra  /bao-mat
 ```
 

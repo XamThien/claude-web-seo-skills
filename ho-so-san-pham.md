@@ -6,6 +6,7 @@ Link sản phẩm: `https://shopee.vn/product/457936468/<ID>`
 
 ## Thương hiệu
 - Shop: 4.9 sao, 16,5k đánh giá, 12,9k người theo dõi, phản hồi chat 98%.
+- Tên đăng ký: Hộ kinh doanh Thảo Mộc Xanh Nam Phú, mã số thuế 8507025334-001 (chủ shop cung cấp 25/12/2026).
 - Địa chỉ sản xuất: Nam Phú, Nam Phong, Phú Xuyên, Hà Nội.
 - Shop tự giới thiệu: hơn 15 năm làm đông y; vùng nguyên liệu Hòa Bình, Đắk Lắk; hơn 500 loại thảo mộc bán sỉ.
 - Khẩu hiệu: "Thảo mộc sạch mới trao đi". Luôn có quà tặng kèm, đổi trả khi hàng lỗi.

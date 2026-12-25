@@ -2,6 +2,7 @@
 export default {
   tenShop: 'Thảo Mộc Xanh Nam Phú',
   diaChi: 'Nam Phú, Phú Xuyên, Hà Nội',
+  maSoThue: '8507025334-001',
   zalo: '0395.021.392',
   shopee: 'https://shopee.vn/thaomocxanh_vietnam',
   // Đơn từ mienPhiTu trở lên được miễn phí giao, đơn nhỏ hơn tính phiGiao (đồng).

@@ -16,3 +16,9 @@ window.kho = {
   };
   capNhatSoMon();
 })();
+
+// Hàng nút lọc cuộn ngang trên điện thoại: đưa nút đang chọn vào giữa để khách thấy mình ở mục nào
+document.querySelectorAll('.loc').forEach(l => {
+  const a = l.querySelector('[aria-current]');
+  if (a) l.scrollLeft += a.getBoundingClientRect().left - l.getBoundingClientRect().left - (l.clientWidth - a.offsetWidth) / 2;
+});
