@@ -22,6 +22,7 @@ export default ({ anh, vnd, laTam }) => ({
     <tr><th scope="row">Ngải cứu</th><td>Loại rau có mùi hăng, nhiều nhà trồng để nấu ăn</td></tr>
     <tr><th scope="row">Hoa nhài</th><td>Hoa thơm, cũng dùng để ướp trà</td></tr></tbody></table></div>
   <p>Riêng phần lá lấy từ Tả Phìn là một hỗn hợp, và shop chưa có danh sách tên từng cây để đăng ở đây. Nếu bạn từng dị ứng với cây cỏ, hãy nhắn shop hoặc hỏi bác sĩ trước khi mua.</p>
+  [[san-pham:la-tam-dao-do]]
   <h2>Lá để nguyên hay lá nghiền túi lọc?</h2>
   <ul class="cham"><li><b>Lá để nguyên:</b> nhìn được từng miếng lá, vỏ, rễ. Khi đun cần nồi lớn và phải lọc bã.</li><li><b>Túi lọc:</b> đun xong vớt túi ra là pha được, nhưng lá đã nghiền nhỏ nên khó nhận ra bằng mắt. Vì vậy cần xem kỹ thành phần trên nhãn.</li></ul>
   <h2>Nên hỏi gì trước khi mua lá tắm?</h2>

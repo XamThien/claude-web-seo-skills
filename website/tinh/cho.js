@@ -4,7 +4,7 @@ addEventListener('DOMContentLoaded', () => {
   const hop = $('#hop-mua'), bao = $('#bao-them');
   const them = (ma, n, ten) => {
     const don = kho.doc('don', {}); don[ma] = Math.min((don[ma] || 0) + n, 99); kho.ghi('don', don); capNhatSoMon();
-    $('#bao-ten').textContent = `Đã thêm ${ten} vào đơn.`; bao.hidden = false;
+    $('#bao-ten').textContent = `Đã thêm ${ten} vào giỏ hàng.`; bao.hidden = false;
     clearTimeout(them.h); them.h = setTimeout(() => { bao.hidden = true; }, 6000);
   };
   let mon;
@@ -39,14 +39,19 @@ addEventListener('DOMContentLoaded', () => {
   const loc = $('.loc'), dang = loc && $('[aria-current]', loc);
   if (dang) loc.scrollLeft = dang.offsetLeft - loc.offsetLeft - 48;
 
-  // Trang sản phẩm: ?loai=... mở sẵn đúng loại. "Thêm vào đơn" ở lại trang, nút đặt sang trang đặt hàng.
+  // Trang sản phẩm: ?loai=... mở sẵn đúng loại. "Thêm vào đơn" ở lại trang, bên dưới hiện số đang có trong đơn và link đặt hàng.
   const chon = $('#chon-loai');
   if (chon) {
     const ma = new URLSearchParams(location.search).get('loai'), thanh = $('#thanh-mua'), sl = $('#sp-sl');
     $$('input[type=radio]', chon).forEach(i => { if (i.value === ma) i.checked = true; });
     const dangChon = () => $('input[type=radio]:checked', chon);
+    const maDang = () => { const i = dangChon(); return i ? i.value : chon.elements.them.value; };
     const ve = () => {
-      const i = dangChon(), n = soLuong(sl);
+      const i = dangChon(), n = soLuong(sl), gia = Number($$('.khoi-gia').find(k => k.dataset.loai === maDang()).dataset.gia);
+      const co = kho.doc('don', {})[maDang()] || 0, daCo = $('#da-co');
+      $('#tam-tinh').textContent = gia ? (gia * n).toLocaleString('de-DE') + 'đ' : '';
+      daCo.hidden = !co; $('span', daCo).textContent = `Trong giỏ đang có ${co}.`;
+      if (i) $$('.khoi-gia').forEach(k => { k.hidden = k.dataset.loai !== i.value; });
       if (i) { const g = i.parentElement.querySelector('b').textContent; $('b', thanh).textContent = /\d/.test(g) ? g : 'Shop báo giá'; }
       ve.ten ??= $('span', thanh).textContent;
       $('span', thanh).textContent = (i ? i.nextElementSibling.textContent : ve.ten) + (n > 1 ? ` × ${n}` : '');
@@ -54,10 +59,10 @@ addEventListener('DOMContentLoaded', () => {
     chon.addEventListener('change', ve); ve();
     chon.addEventListener('submit', e => {
       sl.value = soLuong(sl);
-      if (!e.submitter || !('oLai' in e.submitter.dataset)) return;
       e.preventDefault();
-      const i = dangChon();
-      them(i ? i.value : chon.elements.them.value, soLuong(sl), i ? `${chon.dataset.ten}, ${i.nextElementSibling.textContent}` : chon.dataset.ten);
+      const i = dangChon(), n = soLuong(sl);
+      them(maDang(), n, `${n} × ${i ? `${chon.dataset.ten}, ${i.nextElementSibling.textContent}` : chon.dataset.ten}`);
+      sl.value = 1; ve();
     });
     // Vùng xét kéo dài xuống dưới: chỉ khi nút mua nằm phía trên màn hình mới hiện thanh, kể cả lúc trang nhảy thẳng xuống.
     new IntersectionObserver(([m]) => { thanh.hidden = m.isIntersecting; }, { rootMargin: '0px 0px 100000px 0px' }).observe($('#nut-mua'));

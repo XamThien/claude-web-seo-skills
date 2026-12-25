@@ -1,5 +1,7 @@
 // Blog. Mỗi bài là một file trong noi-dung/blog/, tên file là đuôi link: /blog/<tên-file>/
 // Thêm bài: chép một file có sẵn, đổi tên, sửa nội dung rồi chạy node build.mjs. Web tự xếp bài mới lên trước.
+// Gắn sản phẩm: đặt một dòng riêng trong phần than, ngay sau đoạn nhắc tới món đó. Ảnh, giá, nút mua tự lấy từ san-pham.mjs.
+//   [[san-pham:la-xong]]   nhiều món: [[san-pham:la-tam-dao-do,nuoc-cot]]   kèm lời dặn: [[san-pham:la-xong|Chỉ xông khi vết mổ đã lành.]]
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -7,7 +9,7 @@ import path from 'node:path';
 export const chuDe = [
   { id: 'la-tam', ten: 'Lá tắm', nhom: 'me-sau-sinh', gioiThieu: 'Cách pha, chọn loại và những điều nên biết trước khi tắm lá.' },
   { id: 'xong', ten: 'Xông', nhom: 'me-sau-sinh', gioiThieu: 'Lá xông gồm những gì, xông thế nào và ai chưa nên xông.' },
-  { id: 'me-o-cu', ten: 'Mẹ ở cữ', nhom: 'me-sau-sinh', gioiThieu: 'Dùng thảo mộc trong thời gian ở cữ: chọn món nào, từ lúc nào.' },
+  { id: 'me-o-cu', ten: 'Mẹ ở cữ', nhom: 'me-sau-sinh', gioiThieu: 'Dùng thảo mộc trong thời gian ở cữ: chọn sản phẩm nào, từ lúc nào.' },
   { id: 'cham-be', ten: 'Chăm bé', nhom: 'be-va-gia-dinh', gioiThieu: 'Những điều nên biết trước khi dùng thảo mộc cho bé.' },
   { id: 'tra-thao-moc', ten: 'Trà thảo mộc', nhom: 'tra-va-lam-dep', gioiThieu: 'Cách nhận biết, pha và bảo quản trà thảo mộc.' },
 ];

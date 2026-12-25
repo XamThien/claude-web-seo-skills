@@ -18,6 +18,7 @@ export default ({ anh }) => ({
   <h2>Trước lần xông đầu tiên, kiểm tra gì?</h2>
   <ol class="buoc"><li><b>Vết mổ</b> khô, liền miệng, không đỏ, không sưng, không chảy dịch.</li><li><b>Sức khỏe</b> ổn: không sốt, ăn uống được, đi lại không choáng.</li><li><b>Máu sau sinh</b> đang giảm dần, không ra nhiều trở lại.</li><li><b>Nơi bạn sinh</b> đã xem vết mổ và đồng ý. Có thể hỏi luôn trong lần khám lại.</li></ol>
   <p>Thiếu một trong các điều trên thì chờ thêm. Khi được đồng ý, lần đầu chỉ nên xông ngắn, khoảng 5 đến 10 phút, có người nhà ở cạnh. Cách đun và cách tránh bỏng có trong bài <a href="/blog/la-xong-gom-nhung-gi/">xông lá thế nào cho an toàn</a>.</p>
+  [[san-pham:la-xong|Chỉ dùng khi vết mổ đã lành và nơi bạn sinh đã đồng ý.]]
   <h2>Khi nào phải đi khám ngay?</h2>
   <p>Theo <a href="https://www.nhs.uk/conditions/caesarean-section/recovery/" rel="noopener">hướng dẫn sau sinh mổ của NHS</a> (Dịch vụ Y tế Quốc gia Anh), cần liên hệ bác sĩ hoặc hộ sinh ngay khi có một trong các dấu hiệu:</p>
   <ul class="cham"><li>Vết mổ đỏ hơn, đau hơn, sưng hơn, chảy mủ hoặc dịch có mùi hôi.</li><li>Đau nhiều, hoặc ra nhiều máu âm đạo.</li><li>Tiểu đau hoặc rỉ nước tiểu.</li><li>Ho, khó thở, hoặc sưng đau bắp chân.</li></ul>

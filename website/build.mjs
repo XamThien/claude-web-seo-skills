@@ -24,7 +24,7 @@ const css = fs.readFileSync(path.join(goc, 'giao-dien.css'), 'utf8');
 const duongDanHtml = d => `<nav class="duong-dan" aria-label="Đường dẫn"><ol>${d.map(([t, u], i) => i === d.length - 1 ? `<li aria-current="page">${t}</li>` : `<li><a href="${u}">${t}</a></li>`).join('')}</ol></nav>`;
 const duongDanSchema = d => ({ '@type': 'BreadcrumbList', itemListElement: d.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: cfg.tenMien + u })) });
 
-const menu = [['Cửa hàng', '/cua-hang/'], ['Mẹ sau sinh', '/me-sau-sinh/'], ['Blog', '/blog/'], ['Về shop', '/gioi-thieu/']];
+const menu = [['Cửa hàng', '/cua-hang/'], ['Mẹ sau sinh', '/me-sau-sinh/'], ['Blog', '/blog/'], ['Giới thiệu', '/gioi-thieu/']];
 
 // Mục đang xem: trang con (sản phẩm, bài viết) vẫn sáng mục cha trên menu và thanh dưới.
 const danhDau = (t, u, rieng) => {
@@ -65,22 +65,22 @@ function khung(t) {
 <style>${css}</style>
 ${schema.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': schema })}</script>` : ''}
 </head><body data-nhan-don="${cfg.linkNhanDon}">
-<a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
-<header class="dau-trang"><div class="khung"><a class="ten-shop" href="/">Thảo Mộc Xanh <br>Nam Phú</a>
+<a class="bo-qua" href="#noi-dung">Chuyển đến nội dung chính</a>
+<header class="dau-trang"><div class="khung"><a class="ten-shop" href="/"><img src="/anh/logo-dau-trang.webp" width="144" height="144" alt=""><span>Thảo Mộc Xanh <small>Nam Phú</small></span></a>
 <nav class="menu" aria-label="Menu chính">${menu.map(([ten, u]) => `<a href="${u}"${danhDau(t, u, true)}>${ten}</a>`).join('')}</nav>
-<form class="tim" id="form-tim" action="/cua-hang/" role="search"><input id="tim" name="tim" type="search" aria-label="Tìm sản phẩm" placeholder="Tìm lá tắm, trà vằng"><button type="submit" aria-label="Tìm">${bt.tim}</button></form>
-<a class="gio" href="/dat-hang/">${bt.gio}Đơn hàng<span data-so-mon></span></a></div></header>
+<form class="tim" id="form-tim" action="/cua-hang/" role="search"><input id="tim" name="tim" type="search" aria-label="Tìm sản phẩm" placeholder="Tìm sản phẩm"><button type="submit" aria-label="Tìm">${bt.tim}</button></form>
+<a class="gio" href="/dat-hang/">${bt.gio}<span class="chu-gio">Giỏ hàng</span><span data-so-mon></span></a></div></header>
 <main id="noi-dung">${t.than.replace('@@DUONGDAN@@', t.duongDan ? duongDanHtml(t.duongDan) : '')}</main>
 <footer class="cuoi-trang"><svg class="song song-cuoi" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C220 80 420 6 720 30s480 44 720 2v38H0Z"/></svg><div class="khung">
-<div class="cuoi-dau"><img src="/anh/logo-net-vang.webp" width="331" height="360" alt="" loading="lazy" decoding="async"><p class="khau-hieu">Thảo mộc sạch <span>mới trao đi</span></p>
+<div class="cuoi-dau"><img src="/anh/logo-net-vang.webp" width="331" height="360" alt="" loading="lazy" decoding="async"><p class="ten-cuoi">Thảo Mộc Xanh <span>Nam Phú</span></p>
 <p class="goi-shop">Cần tư vấn, nhắn Zalo <a href="${linkZalo}">${cfg.zalo}</a></p></div>
 <nav class="cuoi-cot" aria-label="Liên kết cuối trang">
 <div><p>Mua hàng</p><ul><li><a href="/cua-hang/">Tất cả sản phẩm</a></li><li><a href="/me-sau-sinh/">Mẹ sau sinh</a></li><li><a href="/be-va-gia-dinh/">Bé và gia đình</a></li><li><a href="/cham-soc-phu-nu/">Chăm sóc phụ nữ</a></li><li><a href="/tra-va-lam-dep/">Trà và làm đẹp</a></li></ul></div>
-<div><p>Thông tin</p><ul><li><a href="/blog/">Blog</a></li><li><a href="/gioi-thieu/">Về shop</a></li><li><a href="/ban-si-gia-cong/">Bán sỉ, gia công</a></li><li><a href="/giao-hang-doi-tra/">Giao hàng, đổi trả</a></li><li><a href="/bao-mat/">Bảo mật thông tin</a></li></ul></div>
+<div><p>Thông tin</p><ul><li><a href="/blog/">Blog</a></li><li><a href="/gioi-thieu/">Giới thiệu</a></li><li><a href="/ban-si-gia-cong/">Bán sỉ, gia công</a></li><li><a href="/giao-hang-doi-tra/">Giao hàng, đổi trả</a></li><li><a href="/bao-mat/">Bảo mật thông tin</a></li></ul></div>
 <div><p>Kênh khác</p><ul>${linkMess ? `<li><a href="${linkMess}">Messenger</a></li>` : ''}<li><a href="${cfg.shopee}">Gian hàng Shopee</a></li></ul></div></nav>
 <p class="cuoi-ten"><span>Hộ kinh doanh ${cfg.tenShop}</span><span>Mã số thuế: ${cfg.maSoThue}</span><span>Địa chỉ: ${cfg.diaChi}</span></p>
 </div></footer>
-<nav class="thanh-duoi" aria-label="Lối tắt"><a href="/"${danhDau(t, '/')}>${bt.nha}Trang chủ</a><a href="/cua-hang/"${danhDau(t, '/cua-hang/')}>${bt.luoi}Cửa hàng</a><a href="/blog/"${danhDau(t, '/blog/')}>${bt.sach}Blog</a><a href="${linkZalo}">${bt.chat}Zalo</a><a href="/dat-hang/"${danhDau(t, '/dat-hang/')}>${bt.gio}Đơn hàng<span data-so-mon></span></a></nav><script src="/chung.js" defer></script></body></html>`;
+<nav class="thanh-duoi" aria-label="Lối tắt"><a href="/"${danhDau(t, '/')}>${bt.nha}Trang chủ</a><a href="/cua-hang/"${danhDau(t, '/cua-hang/')}>${bt.luoi}Cửa hàng</a><a href="/blog/"${danhDau(t, '/blog/')}>${bt.sach}Blog</a><a href="/dat-hang/"${danhDau(t, '/dat-hang/')}>${bt.gio}Giỏ hàng<span data-so-mon></span></a></nav><script src="/chung.js" defer></script></body></html>`;
 }
 
 const trang = taoTrang({ cfg, linkZalo, linkMess });

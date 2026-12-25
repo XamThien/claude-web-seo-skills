@@ -21,14 +21,14 @@ addEventListener('DOMContentLoaded', () => {
       a.src = `/anh/the/${id}.webp`; a.alt = ''; a.width = a.height = 72;
       t.append(tao('b', ten), tao('p', g == null ? loai : `${loai}, ${vnd(g)}`));
       k.append(nut('−', `Bớt 1 ${ten}, ${loai}`, 'bot', n < 2), tao('span', n), nut('+', `Thêm 1 ${ten}, ${loai}`, 'cong', n > 98));
-      s.append(k, nut('Bỏ', `Bỏ ${ten}, ${loai} khỏi đơn`, 'bo'));
+      s.append(k, nut('Xóa', `Xóa ${ten}, ${loai} khỏi giỏ hàng`, 'bo'));
       li.append(a, t, tao('p', g == null ? 'Shop báo giá' : vnd(g * n), 'thanh-tien'), s); return li;
     }));
     $('don-trong').hidden = co; $('form-dat').hidden = $('tom-tat').hidden = $('chon-tiep').hidden = !co;
     $('tong').replaceChildren(...dongTien());
     const thieu = mienPhiTu - tamTinh();
     $('con-thieu').hidden = tinhPhi() !== phiGiao;
-    $('con-thieu').firstElementChild.textContent = `Mua thêm ${vnd(thieu)} để được miễn phí giao.`;
+    $('con-thieu').firstElementChild.textContent = `Mua thêm ${vnd(thieu)} để được miễn phí giao hàng.`;
     $('con-thieu').querySelector('i').style.width = `${Math.max(0, 100 - thieu / mienPhiTu * 100)}%`;
   }
   // Chỉ gọi khi khách đổi đơn, để trình đọc màn hình không đọc lại lúc mới mở trang.
@@ -41,7 +41,7 @@ addEventListener('DOMContentLoaded', () => {
     const t = tamTinh(), p = tinhPhi(), hoi = canHoiGia(), dong = (ten, so, lop) => { const d = tao('div', '', lop); d.append(tao('dt', ten), tao('dd', so)); return d; };
     return [
       dong('Tiền hàng', t ? vnd(t) : 'Shop báo giá'),
-      ...(hoi && t ? [dong('Món chưa có giá', 'Shop báo giá')] : []),
+      ...(hoi && t ? [dong('Sản phẩm chưa có giá', 'Shop báo giá')] : []),
       dong('Phí giao', p == null ? 'Shop báo khi gọi' : p ? vnd(p) : 'Miễn phí'),
       ...(hoi ? (t ? [dong('Tạm tính', vnd(t + (p || 0)), 'tong')] : []) : [dong('Tổng cộng', vnd(t + p), 'tong')]),
     ];
@@ -56,7 +56,7 @@ addEventListener('DOMContentLoaded', () => {
     if (v === 'bot' && don[m] > 1) don[m]--;
     if (v === 'bo') {
       hoan = [m, don[m]]; delete don[m];
-      $('vua-bo').firstElementChild.textContent = `Đã bỏ ${gia[m][0]}, ${gia[m][1]}.`; $('vua-bo').hidden = false;
+      $('vua-bo').firstElementChild.textContent = `Đã xóa ${gia[m][0]}, ${gia[m][1]}.`; $('vua-bo').hidden = false;
     }
     ve(); docTong();
     const dich = v === 'bo' ? $('vua-bo').querySelector('button')
@@ -94,7 +94,7 @@ addEventListener('DOMContentLoaded', () => {
   f.addEventListener('submit', async e => {
     e.preventDefault(); kq.textContent = '';
     const sai = o.filter(i => !kiemTra(i));
-    if (!Object.keys(don).length) { kq.textContent = 'Đơn chưa có món nào. Chọn ít nhất một món rồi gửi lại.'; $('don-trong').querySelector('a').focus(); return; }
+    if (!Object.keys(don).length) { kq.textContent = 'Giỏ hàng chưa có sản phẩm nào. Vui lòng chọn ít nhất một sản phẩm rồi gửi lại.'; $('don-trong').querySelector('a').focus(); return; }
     if (sai.length) { sai[0].focus(); return; }
     const d = new Date();
     maDon ||= 'NP' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, '0');
@@ -112,7 +112,7 @@ addEventListener('DOMContentLoaded', () => {
       try { sessionStorage.removeItem('nhap'); } catch {}
       ve(); $('khu-dat').hidden = true; $('ma-don').textContent = maDon; $('xong').hidden = false; $('xong').focus();
     } catch {
-      kq.textContent = 'Chưa gửi được đơn. Kiểm tra mạng rồi bấm gửi lại, hoặc đặt qua Zalo ở bên dưới. Thông tin bạn nhập vẫn còn.';
+      kq.textContent = 'Chưa gửi được đơn. Vui lòng kiểm tra mạng rồi gửi lại, hoặc đặt qua Zalo ở bên dưới. Thông tin bạn nhập vẫn còn.';
     } finally { b.disabled = false; b.textContent = 'Gửi đơn đặt hàng'; }
   });
   $('khu-dat').hidden = false; ve();
