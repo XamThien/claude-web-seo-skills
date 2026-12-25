@@ -2,6 +2,7 @@
 
 - Dựng web: `node build.mjs` (kết quả trong `dist/`)
 - Xem trên máy: `node xem.mjs`, mở http://localhost:4321
+- Lệnh tắt: `make build` để dựng web, `make preview` để dựng rồi xem bằng Python (đổi cổng: `make preview PORT=8000`)
 - Giá và phân loại: `noi-dung/san-pham.mjs`
 - Nội dung trang sản phẩm: `noi-dung/chi-tiet.mjs` (thêm `trang` cho món đó trong `san-pham.mjs`)
 - Các trang khác: `noi-dung/trang.mjs`
@@ -15,8 +16,8 @@ Cấu hình nằm trong `firebase.json`: thư mục đưa lên là `dist/`, link
 
 1. Lần đầu: `firebase login`, rồi `firebase use --add` để chọn project. Lệnh này tạo `.firebaserc`, nên commit.
 2. Xem thử như trên Firebase: `node build.mjs`, rồi `firebase emulators:start --only hosting`, mở http://localhost:5000
-3. Đưa lên link tạm để kiểm tra: `firebase hosting:channel:deploy thu`
-4. Chạy thật: điền `tenMien`, `linkNhanDon`, đổi `choGoogleVao: true` trong `cau-hinh.mjs`, rồi `firebase deploy --only hosting`
+3. Đưa lên link tạm để kiểm tra: `make deploy-thu`
+4. Chạy thật: điền `tenMien`, `linkNhanDon`, đổi `choGoogleVao: true` trong `cau-hinh.mjs`, rồi `make deploy`
 
 - Lệnh deploy tự chạy `node build.mjs` trước. Nếu đã bật `choGoogleVao` mà thiếu tên miền hoặc link nhận đơn thì dừng, không đưa lên.
 - Mỗi lần deploy xong, commit `ngay-sua.json` (ngày sửa từng trang cho sitemap).
