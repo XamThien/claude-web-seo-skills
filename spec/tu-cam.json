@@ -1,0 +1,29 @@
+{
+  "_ghi_chu": "Danh sách từ/cụm từ cấm trong mọi nội dung được đăng (caption, chữ trên card, chữ trên reel, hashtag). Luật dùng: master/13-tu-cam.md. Kiểm tra: node tools/check-tu-cam.js <đường dẫn>. Sửa danh sách tại đây, không chép danh sách sang file khác.",
+  "updated": "2026-12-10",
+  "keywords": [
+    "thực phẩm chức năng", "đặt lịch thông minh", "tuyển số lượng lớn", "tài khoản facebook", "uy tín tuyệt đối",
+    "tăng chiều cao", "thu nhập khủng", "khuyến mãi sốc", "hoàn tiền 100", "không mất phí",
+    "nick facebook", "miễn phí 100", "giảm giá 100", "cam kết 100", "đảm bảo 100",
+    "triệu chứng", "làm tại nhà", "tự động hóa", "tăng follow", "google ads",
+    "inbox ngay", "phẫu thuật", "phòng khám", "tiểu đường", "tuyển dụng",
+    "mua follow", "flash sale", "instagram", "hoàn tiền", "chắc chắn",
+    "tẩy trắng", "nâng ngực", "chữa khỏi", "chữa bệnh", "dược phẩm",
+    "tàn nhang", "kiếm tiền", "vay nhanh", "tuyển gấp", "lương cao",
+    "người lớn", "tăng like", "buff like", "click vào", "facebook",
+    "miễn phí", "giảm cân", "giảm béo", "giảm vía", "tăng cân",
+    "rụng tóc", "trắng da", "điều trị", "huyết áp", "kem trộn",
+    "collagen", "làm giàu", "thu nhập", "lãi suất", "vay tiền",
+    "kèo bóng", "đặt lịch", "mua like", "link bio", "sale sốc",
+    "hot deal", "youtube", "cam kết", "đảm bảo", "lừa đảo",
+    "giảm mỡ", "hói đầu", "trị mụn", "trị nám", "bệnh lý",
+    "vitamin", "vaccine", "ung thư", "mỹ phẩm", "bitcoin",
+    "lãi kép", "cá cược", "seeding", "bấm vào", "giá sốc",
+    "tiktok", "google", "bác sĩ", "y khoa", "nám da",
+    "đầu tư", "crypto", "nợ xấu", "đa cấp", "casino",
+    "cờ bạc", "keygen", "inbox", "thuốc", "covid",
+    "forex", "cá độ", "crack", "meta", "zalo",
+    "spam", "tpcn", "coin", "hack", "lừa",
+    "mlm", "kèo", "18+", "fb"
+  ]
+}

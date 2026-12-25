@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xem thử giao diện Thảo Mộc Xanh Nam Phú</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;background:var(--nen);color:var(--chu);font:400 var(--co-thuong)/1.65 var(--font)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.22;text-wrap:balance}
+h1{font-size:var(--co-h1);font-weight:800;letter-spacing:-.02em;line-height:1.14}
+h2{font-size:var(--co-h2);font-weight:800;letter-spacing:-.015em}
+h3{font-size:var(--co-h3);font-weight:600}
+a{color:var(--xanh-nhan);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--vien-focus);outline-offset:3px}
+.khung{max-width:var(--rong-trang);margin-inline:auto;padding-inline:1.25rem}
+.muc{padding-block:var(--k5)}
+.muc-phu{background:var(--nen-phu)}
+.dan{max-width:60ch;color:var(--chu-phu);margin-top:var(--k1)}
+
+.bao-xem-thu{background:var(--chu);color:#fff;font-size:var(--co-nho)}
+.bao-xem-thu .khung{display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center;padding-block:.35rem}
+.bao-xem-thu a{color:#fff;padding-block:.6rem}
+.bao-xem-thu p{margin-right:auto}
+.bao-xem-thu :focus-visible{outline-color:var(--vang-nghe)}
+
+.dau-trang{position:sticky;top:0;z-index:5;background:var(--nen);border-bottom:1px solid var(--vien)}
+.dau-trang .khung{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
+.ten-shop{background:var(--xanh-nhan);color:#fff;font-weight:600;line-height:1.25;text-decoration:none;padding:.5rem .8rem;margin-right:auto}
+.menu{display:flex;gap:1.5rem}
+.menu a{color:var(--chu);text-decoration:none;padding-block:.7rem}
+.menu a:hover{text-decoration:underline}
+
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cao-nut);padding:.6rem 1.4rem;border:2px solid transparent;border-radius:var(--bo-goc);background:var(--nut-chinh);color:#fff;font:600 1rem/1.3 var(--font);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .15s,color .15s}
+.nut:hover{background:var(--nut-chinh-hover)}
+.nut-vien{background:transparent;border-color:var(--xanh-nhan);color:var(--xanh-nhan)}
+.nut-vien:hover{background:var(--xanh-nhan);color:#fff}
+.nut-vang{background:var(--nut-tren-xanh);color:var(--chu)}
+.nut-vang:hover{background:#FFD065}
+.nut:disabled{background:#D9E0DC;color:#5D6D66;cursor:not-allowed}
+.hang-nut{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* Đầu trang chủ: nhãn xanh dán trên nền giấy kraft */
+.mo-dau{background:var(--giay-kraft)}
+.mo-dau .khung{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding-block:var(--k4)}
+.mo-dau figure{grid-area:1/6/2/13}
+.mo-dau img{width:100%;aspect-ratio:1/.92;object-fit:cover;object-position:50% 40%}
+.nhan-lon{grid-area:1/1/2/8;z-index:1;background:var(--xanh-nhan);color:#fff;padding:clamp(1.5rem,4vw,3.25rem)}
+.nhan-lon p{margin-block:var(--k2) var(--k3);max-width:38ch;font-size:1.125rem}
+.nhan-lon :focus-visible{outline-color:#fff}
+
+.nhom{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--vien)}
+.nhom a{display:block;padding:1.4rem 1.25rem;color:var(--chu);text-decoration:none;font-weight:600}
+.nhom a:hover{background:var(--nen-phu)}
+.nhom li+li{border-left:1px solid var(--vien)}
+.nhom span{display:block;font-weight:400;font-size:var(--co-nho);color:var(--chu-phu)}
+
+/* Thẻ sản phẩm: nhãn dán đè lên ảnh, màu theo sản phẩm */
+.ds-sp{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--k4) 1.25rem;margin-top:var(--k4)}
+.the-sp{position:relative;display:flex;flex-direction:column}
+.the-sp img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--tam,50%) 50%}
+.the-sp .nhan{z-index:1;flex:1;display:flex;flex-direction:column;margin:-3rem .75rem 0 0;padding:1rem;background:var(--mau,var(--xanh-nhan));color:#fff}
+.the-sp h3{font-size:1.125rem}
+.the-sp h3 a{color:inherit;text-decoration:none}
+.the-sp h3 a::after{content:"";position:absolute;inset:0}
+.the-sp:hover h3 a{text-decoration:underline}
+.the-sp:has(a:focus-visible){outline:3px solid var(--vien-focus);outline-offset:3px}
+.the-sp h3 a:focus-visible{outline:none}
+.the-sp .quy-cach{font-size:var(--co-nho);margin:.25rem 0 .75rem}
+.gia{font-weight:600;font-variant-numeric:tabular-nums}
+.the-sp .gia{margin-top:auto}
+
+.sp{display:grid;grid-template-columns:7fr 6fr;gap:var(--k4)}
+.anh-sp{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-content:start}
+.anh-sp img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.anh-sp img:first-child{grid-column:1/-1;aspect-ratio:1/1}
+.sp .gia{font-size:1.75rem;margin-block:var(--k2) .25rem}
+.sp .hang-nut{margin-block:var(--k3)}
+.duong-dan{font-size:var(--co-nho);margin-bottom:var(--k3)}
+.duong-dan ol{display:flex;flex-wrap:wrap}
+.duong-dan li+li::before{content:"/";margin-inline:.6rem;color:var(--chu-phu)}
+.thong-so{border-top:1px solid var(--vien)}
+.thong-so div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid var(--vien)}
+.thong-so dt{color:var(--chu-phu)}
+
+.cach-dung{background:var(--nau-nuoc-la);color:#fff}
+.cach-dung ol{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--k4);margin-top:var(--k3);counter-reset:b}
+.cach-dung li{counter-increment:b}
+.cach-dung li::before{content:counter(b);display:block;font-weight:800;font-size:2.5rem;line-height:1.2;color:var(--vang-nghe)}
+.cach-dung li p{max-width:34ch}
+
+.dat{display:grid;grid-template-columns:5fr 7fr;gap:var(--k5)}
+.dat .goi{margin-top:var(--k3)}
+form{display:grid;gap:1.25rem}
+.o label,.o-nhom legend{display:block;font-weight:600;margin-bottom:.35rem}
+.o input,.o select,.o textarea{width:100%;min-height:var(--cao-nut);padding:.65rem .85rem;border:1px solid var(--vien-o-nhap);border-radius:var(--bo-goc);background:#fff;color:var(--chu);font:400 1rem/1.5 var(--font)}
+.o textarea{min-height:6rem;resize:vertical}
+.o .goi-y{font-size:var(--co-nho);color:var(--chu-phu);margin-top:.3rem}
+.o .bao-loi{color:var(--loi);font-size:var(--co-nho);font-weight:600;margin-top:.3rem}
+.o [aria-invalid=true]{border:2px solid var(--loi)}
+.hai-cot{display:grid;grid-template-columns:1fr 9rem;gap:1rem}
+.khong-bat-buoc{font-weight:400;color:var(--chu-phu)}
+.ket-qua{background:var(--nen);border:2px solid var(--xanh-nhan);padding:1rem 1.25rem}
+.ket-qua:empty{display:none}
+
+.mau{display:grid;grid-template-columns:repeat(6,1fr);margin-block:var(--k3) var(--k4)}
+.mau li{min-height:9rem;padding:1rem;display:flex;flex-direction:column;justify-content:flex-end;font-size:var(--co-nho);line-height:1.4}
+.mau b{font-weight:600;font-size:1rem}
+.toi{color:#fff}
+.hai-khoi{display:grid;grid-template-columns:1fr 1fr;gap:var(--k5)}
+.hai-khoi h3{margin-bottom:var(--k2)}
+.co-chu>*+*{margin-top:var(--k2)}
+.co-chu .c1{font-size:var(--co-h1);font-weight:800;line-height:1.14;letter-spacing:-.02em}
+.co-chu .c2{font-size:var(--co-h2);font-weight:800;line-height:1.22}
+.co-chu .c3{font-size:var(--co-h3);font-weight:600}
+.co-chu .c4{font-size:var(--co-nho);color:var(--chu-phu)}
+.tren-xanh{background:var(--xanh-nhan);padding:1.25rem;margin-top:.75rem}
+.tren-xanh :focus-visible{outline-color:#fff}
+
+.cuoi-trang{background:var(--xanh-dam);color:#fff;padding-block:var(--k4)}
+.cuoi-trang a{color:#fff;display:inline-block;padding-block:.35rem}
+.cuoi-trang .khung{display:flex;flex-wrap:wrap;gap:1rem 4rem}
+.cuoi-trang :focus-visible{outline-color:var(--vang-nghe)}
+
+@media(max-width:60rem){
+  .menu{display:none}
+  .ds-sp{grid-template-columns:1fr 1fr}
+  .nhom{grid-template-columns:1fr 1fr}
+  .nhom li:nth-child(3){border-left:0}
+  .nhom li:nth-child(n+3){border-top:1px solid var(--vien)}
+  .sp,.dat,.hai-khoi{grid-template-columns:1fr;gap:var(--k4)}
+  .mau{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:44rem){
+  .muc{padding-block:3rem}
+  .mo-dau .khung{display:block;padding:0}
+  .mo-dau img{aspect-ratio:5/4}
+  .nhan-lon{position:relative;margin:-3.5rem 1.25rem 0 0}
+  .mo-dau{padding-bottom:1.25rem}
+  .cach-dung ol{grid-template-columns:1fr;gap:var(--k3)}
+  .cach-dung li{display:grid;grid-template-columns:2.75rem 1fr}
+  .cach-dung li p{grid-column:2}
+  .cach-dung li::before{grid-row:1/3;line-height:1}
+  .ds-sp{gap:1.75rem .75rem}
+  .the-sp .nhan{margin-right:.4rem;padding:.8rem}
+  .the-sp h3{font-size:1rem}
+  .mau{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nut{transition:none}}
+</style>
+</head>
+<body>
+<div class="bao-xem-thu"><div class="khung">
+  <p>Bản xem thử giao diện, chưa nhận đơn</p>
+  <a href="#trang-chu">Trang chủ</a><a href="#san-pham">Trang sản phẩm</a><a href="#dat-hang">Đặt hàng</a><a href="#quy-chuan">Màu và chữ</a>
+</div></div>
+
+<header class="dau-trang"><div class="khung">
+  <a class="ten-shop" href="#trang-chu">Thảo Mộc Xanh<br>Nam Phú</a>
+  <nav class="menu" aria-label="Menu chính"><a href="#me-sau-sinh">Mẹ sau sinh</a><a href="#san-pham">Lá tắm Dao Đỏ</a></nav>
+  <a class="nut" href="#dat-hang">Đặt hàng</a>
+</div></header>
+
+<main>
+<section id="trang-chu">
+  <div class="mo-dau"><div class="khung">
+    <figure><img src="anh/la-tam-dao-do-tui-giay.webp" width="935" height="1018" alt="Túi giấy kraft lá tắm Dao Đỏ sau sinh đặt trên lá thuốc khô"></figure>
+    <div class="nhan-lon">
+      <h1>Thảo mộc sạch mới trao đi</h1>
+      <p>Lá tắm, lá xông, nước cốt và trà túi lọc cho mẹ sau sinh, làm tại Nam Phú, Phú Xuyên, Hà Nội.</p>
+      <div class="hang-nut"><a class="nut nut-vang" href="#me-sau-sinh">Xem đồ cho mẹ sau sinh</a></div>
+    </div>
+  </div></div>
+  <nav aria-label="Nhóm sản phẩm"><div class="khung"><ul class="nhom">
+    <li><a href="#me-sau-sinh">Mẹ sau sinh<span>Lá tắm, lá xông, cốt gừng nghệ</span></a></li>
+    <li><a href="#me-sau-sinh">Bé và gia đình<span>Tắm bé, ngâm chân</span></a></li>
+    <li><a href="#me-sau-sinh">Chăm sóc phụ nữ<span>Thảo dược xông ngâm</span></a></li>
+    <li><a href="#me-sau-sinh">Trà và làm đẹp<span>Trà túi lọc, cốt nghệ</span></a></li>
+  </ul></div></nav>
+</section>
+
+<section class="muc" id="me-sau-sinh"><div class="khung">
+  <h2>Cho mẹ sau sinh</h2>
+  <p class="dan">Có loại túi lọc để đun và loại nước cốt để pha loãng. Mở từng sản phẩm để xem thành phần và cách dùng.</p>
+  <ul class="ds-sp">
+    <li class="the-sp" style="--tam:0%"><img src="anh/la-tam-dao-do-va-la-kho.webp" width="1018" height="767" loading="lazy" alt="Túi lá tắm Dao Đỏ bên cạnh gói lá khô">
+      <div class="nhan"><h3><a href="#san-pham">Lá tắm Dao Đỏ</a></h3><p class="quy-cach">15 túi lọc, 600g</p><p class="gia">97.320đ</p></div></li>
+    <li class="the-sp" style="--mau:var(--nau-nuoc-la)"><img src="anh/nuoc-cot-dao-do-ba-chai.webp" width="1018" height="1018" loading="lazy" alt="Ba chai nước cốt lá tắm Dao Đỏ màu nâu đỏ">
+      <div class="nhan"><h3><a href="#dat-hang">Nước cốt lá tắm Dao Đỏ</a></h3><p class="quy-cach">Chai 500ml hoặc 1 lít</p><p class="gia">79.000đ đến 149.000đ</p></div></li>
+    <li class="the-sp" style="--mau:var(--oliu-la-kho)"><img src="anh/la-xong-tui-giay.webp" width="718" height="718" loading="lazy" alt="Túi lá xông thảo dược đặt trên lá khô">
+      <div class="nhan"><h3><a href="#dat-hang">Lá xông thảo dược</a></h3><p class="quy-cach">1 hoặc 2 bịch</p><p class="gia">40.000đ đến 75.000đ</p></div></li>
+    <li class="the-sp" style="--tam:12%"><img src="anh/cot-gung-nghe-chai.webp" width="1018" height="1018" loading="lazy" alt="Chai cốt gừng nghệ gấc cạnh bát cốt màu vàng nghệ">
+      <div class="nhan"><h3><a href="#dat-hang">Cốt gừng nghệ gấc</a></h3><p class="quy-cach">Chai 500ml hoặc 1 lít</p><p class="gia">79.000đ đến 146.021đ</p></div></li>
+  </ul>
+</div></section>
+
+<section class="muc muc-phu" id="san-pham"><div class="khung">
+  <nav class="duong-dan" aria-label="Đường dẫn"><ol><li><a href="#trang-chu">Trang chủ</a></li><li><a href="#me-sau-sinh">Mẹ sau sinh</a></li><li aria-current="page">Lá tắm Dao Đỏ</li></ol></nav>
+  <div class="sp">
+    <div class="anh-sp">
+      <img src="anh/la-tam-dao-do-tui-giay.webp" width="935" height="1018" loading="lazy" alt="Mặt trước túi lá tắm Dao Đỏ sau sinh">
+      <img src="anh/la-tam-dao-do-va-la-kho.webp" width="1018" height="767" loading="lazy" alt="Lá khô dùng trong lá tắm Dao Đỏ">
+      <img src="anh/la-tam-dao-do-chau-nuoc.webp" width="1018" height="764" loading="lazy" alt="Túi lá tắm cạnh chậu nước lá màu nâu">
+    </div>
+    <div>
+      <h2>Lá tắm Dao Đỏ sau sinh</h2>
+      <p class="gia">97.320đ</p>
+      <p>Túi 15 gói lọc, dùng được khoảng 7 đến 15 lần tắm.</p>
+      <div class="hang-nut"><a class="nut" href="#dat-hang" data-chon="Lá tắm Dao Đỏ">Đặt lá tắm</a><a class="nut nut-vien" href="https://zalo.me/0395021392">Hỏi qua Zalo</a></div>
+      <dl class="thong-so">
+        <div><dt>Thành phần</dt><dd>Lá tắm Dao Đỏ Sa Pa, bạch chỉ, hương nhu, vỏ bưởi, ngải cứu, hoa nhài</dd></div>
+        <div><dt>Xuất xứ lá</dt><dd>Tả Phìn, Sa Pa</dd></div>
+        <div><dt>Khối lượng</dt><dd>600g, 15 túi lọc</dd></div>
+        <div><dt>Hạn dùng</dt><dd>12 tháng từ ngày sản xuất</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="cach-dung muc"><div class="khung">
+  <h2>Cách pha lá tắm</h2>
+  <ol>
+    <li><h3>Đun lá</h3><p>Cho 1 đến 2 túi lọc vào khoảng 2 lít nước, đun sôi 5 phút.</p></li>
+    <li><h3>Pha nước tắm</h3><p>Đổ nước lá vào chậu, thêm nước cho đủ tắm và thử độ ấm bằng tay.</p></li>
+    <li><h3>Tắm</h3><p>Tắm không quá 10 phút. Không cần tráng lại. Mỗi tuần 2 đến 3 lần.</p></li>
+  </ol>
+</div></section>
+
+<section class="muc muc-phu" id="dat-hang"><div class="khung dat">
+  <div>
+    <h2>Đặt hàng</h2>
+    <p class="dan">Điền thông tin nhận hàng. Shop gọi lại để xác nhận đơn và phí giao trước khi gửi.</p>
+    <p class="goi">Cần hỏi trước khi đặt?<br><a href="https://zalo.me/0395021392">Nhắn Zalo 0395.021.392</a></p>
+  </div>
+  <form id="form-dat" novalidate>
+    <div class="hai-cot">
+      <div class="o"><label for="sp">Sản phẩm</label><select id="sp" name="sp"><option>Lá tắm Dao Đỏ</option><option>Nước cốt Dao Đỏ, 500ml</option><option>Nước cốt Dao Đỏ, 1 lít</option><option>Lá xông, 1 bịch</option><option>Lá xông, 2 bịch</option><option>Cốt gừng nghệ gấc, 500ml</option><option>Cốt gừng nghệ gấc, 1 lít</option></select></div>
+      <div class="o"><label for="sl">Số lượng</label><input id="sl" name="sl" type="number" inputmode="numeric" min="1" max="99" value="1" required data-loi="Nhập số từ 1 đến 99."></div>
+    </div>
+    <div class="o"><label for="ten">Họ và tên</label><input id="ten" name="ten" autocomplete="name" required data-loi="Nhập tên người nhận hàng."></div>
+    <div class="o"><label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="sdt-gy" data-loi="Nhập số điện thoại 10 chữ số, bắt đầu bằng 0."><p class="goi-y" id="sdt-gy">Shop gọi số này để xác nhận đơn.</p></div>
+    <div class="o"><label for="dc">Địa chỉ nhận hàng</label><input id="dc" name="dc" autocomplete="street-address" required data-loi="Nhập số nhà, đường, phường hoặc xã, tỉnh hoặc thành phố."></div>
+    <div class="o"><label for="gc">Ghi chú <span class="khong-bat-buoc">(không bắt buộc)</span></label><textarea id="gc" name="gc"></textarea></div>
+    <button class="nut" type="submit">Gửi đơn đặt hàng</button>
+    <p class="ket-qua" role="status"></p>
+  </form>
+</div></section>
+
+<section class="muc" id="quy-chuan"><div class="khung">
+  <h2>Màu và chữ</h2>
+  <p class="dan">Màu lấy từ nhãn và ảnh thật của shop. Xanh nhãn là màu chính, vàng nghệ chỉ dùng cho nút trên nền xanh và số thứ tự.</p>
+  <ul class="mau">
+    <li class="toi" style="background:var(--xanh-nhan)"><b>Xanh nhãn</b>#1B5E50</li>
+    <li class="toi" style="background:var(--xanh-dam)"><b>Xanh đậm</b>#123F36</li>
+    <li style="background:var(--vang-nghe)"><b>Vàng nghệ</b>#F2B632</li>
+    <li style="background:var(--giay-kraft)"><b>Giấy kraft</b>#E0AE62</li>
+    <li class="toi" style="background:var(--nau-nuoc-la)"><b>Nâu nước lá</b>#4A2118</li>
+    <li class="toi" style="background:var(--oliu-la-kho)"><b>Ô liu lá khô</b>#5B6130</li>
+  </ul>
+  <div class="hai-khoi">
+    <div class="co-chu"><h3>Be Vietnam Pro</h3>
+      <p class="c1">Lá tắm Dao Đỏ</p><p class="c2">Cách pha nước tắm</p><p class="c3">Thành phần và nguồn gốc</p>
+      <p>Chữ nội dung cỡ 17px, giãn dòng rộng để dấu tiếng Việt không chạm nhau: ngải cứu, hương nhu, vỏ bưởi.</p><p class="c4">Chữ phụ 14px cho quy cách và gợi ý.</p></div>
+    <div><h3>Nút bấm</h3>
+      <div class="hang-nut"><button class="nut" type="button">Nút chính</button><button class="nut nut-vien" type="button">Nút phụ</button><button class="nut" type="button" disabled>Tạm hết hàng</button></div>
+      <div class="tren-xanh"><button class="nut nut-vang" type="button">Nút trên nền xanh</button></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="cuoi-trang"><div class="khung">
+  <p>Hộ kinh doanh Thảo Mộc Xanh Nam Phú<br>Nam Phú, Phú Xuyên, Hà Nội</p>
+  <p><a href="https://zalo.me/0395021392">Zalo 0395.021.392</a><br><a href="https://shopee.vn/thaomocxanh_vietnam">Gian hàng Shopee</a></p>
+</div></footer>
+
+<script>
+const f=document.getElementById('form-dat'),kq=f.querySelector('.ket-qua');
+const o=[...f.querySelectorAll('[required]')];
+function hopLe(i){
+  const v=i.value.trim();
+  if(i.id==='sdt')return /^0\d{9}$/.test(v.replace(/[\s.\-()]/g,'').replace(/^\+?84/,'0'));
+  if(i.id==='sl')return /^\d+$/.test(v)&&+v>=1&&+v<=99;
+  return v!=='';
+}
+function kiemTra(i){
+  const ok=hopLe(i),id=i.id+'-loi',gy=document.getElementById(i.id+'-gy');
+  let l=document.getElementById(id);
+  if(!ok&&!l){l=document.createElement('p');l.id=id;l.className='bao-loi';l.textContent=i.dataset.loi;i.after(l)}
+  if(ok&&l)l.remove();
+  i.setAttribute('aria-invalid',!ok);
+  const mo=[ok?'':id,gy?gy.id:''].filter(Boolean).join(' ');
+  mo?i.setAttribute('aria-describedby',mo):i.removeAttribute('aria-describedby');
+  return ok;
+}
+o.forEach(i=>{
+  i.addEventListener('blur',()=>{if(i.value||i.hasAttribute('aria-invalid'))kiemTra(i)});
+  i.addEventListener('input',()=>{if(i.getAttribute('aria-invalid')==='true')kiemTra(i)});
+});
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const sai=o.filter(i=>!kiemTra(i));
+  kq.textContent=sai.length?'':'Thông tin đã đủ. Đây là bản xem thử nên đơn chưa được gửi đi.';
+  if(sai.length)sai[0].focus();
+});
+document.querySelectorAll('[data-chon]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('sp').value=a.dataset.chon}));
+</script>
+</body>
+</html>

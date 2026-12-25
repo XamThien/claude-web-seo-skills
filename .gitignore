@@ -1,0 +1,14 @@
+.DS_Store
+
+# Kết quả Gemini/ChatGPT (skill gemini-web)
+gemini-output/
+
+
+# Web đã tạo ra, dựng lại bằng node build.mjs
+website/dist/
+
+# Firebase CLI
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+ui-debug.log

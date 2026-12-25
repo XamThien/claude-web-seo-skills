@@ -1,0 +1,73 @@
+{
+  "_ghi_chu": "Từ cấm cho WEBSITE. Luật: master/14-tu-cam-web.md. Kiểm tra: node tools/check-tu-cam-web.js <file|thư mục>. Bài Facebook dùng spec/tu-cam.json. muc 'cam' = phải sửa; 'xem' = người viết phải xem ngữ cảnh. cho_phep = biểu thức (chữ thường, có dấu); khớp thì không báo; {tu} là từ đang xét.",
+  "updated": "2026-12-25",
+  "nhom": [
+    {
+      "ten": "Hứa chữa bệnh", "muc": "cam",
+      "goi_y": "Bỏ cả ý. Tả nguyên liệu, mùi hương, cách dùng.",
+      "tu": ["chữa khỏi", "chữa bệnh", "trị bệnh", "khỏi bệnh", "hết bệnh", "đặc trị", "trị dứt điểm", "hỗ trợ điều trị", "thần dược", "trị rôm sảy", "hết rôm sảy", "trị viêm", "ngừa hậu sản", "sạch sản dịch", "sạch khuẩn", "sạch nấm", "diệt khuẩn", "se khít"],
+      "cho_phep": ["không (?!chỉ)[^,]*{tu}", "điều {tu}"]
+    },
+    {
+      "ten": "Hứa thay đổi vóc dáng, da, tóc", "muc": "cam",
+      "goi_y": "Bỏ cả ý. Tả cảm giác khi dùng, kết cấu, cách thoa.",
+      "tu": ["giảm cân", "giảm béo", "giảm mỡ", "tan mỡ", "đốt mỡ", "giảm eo", "tăng chiều cao", "trắng da", "tẩy trắng", "trị mụn", "trị nám", "mờ nám", "sạch sẹo", "mờ sẹo", "nâng ngực", "hói đầu", "kem trộn"],
+      "cho_phep": ["không (?!chỉ)[^,]*{tu}"]
+    },
+    {
+      "ten": "Nói tuyệt đối", "muc": "cam",
+      "goi_y": "Thay bằng chi tiết kiểm chứng được: định lượng, nơi sản xuất, hạn dùng.",
+      "tu": ["uy tín tuyệt đối", "an toàn tuyệt đối", "cam kết 100", "đảm bảo 100", "hoàn tiền 100", "miễn phí 100", "giảm giá 100", "hiệu quả 100", "không tác dụng phụ", "không có tác dụng phụ", "bác sĩ khuyên dùng"],
+      "cho_phep": []
+    },
+    {
+      "ten": "Giật tít, câu khách", "muc": "cam",
+      "goi_y": "Nêu giá, thời gian và điều kiện cụ thể.",
+      "tu": ["khuyến mãi sốc", "sale sốc", "giá sốc", "hot deal", "thu nhập khủng", "làm giàu", "kiếm tiền"],
+      "cho_phep": []
+    },
+    {
+      "ten": "Dấu hiệu trang bị chèn nội dung lạ", "muc": "cam",
+      "goi_y": "Shop không viết các chủ đề này. Kiểm tra xem web có bị chèn mã không.",
+      "tu": ["casino", "cờ bạc", "cá cược", "cá độ", "kèo bóng", "vay nhanh", "vay tiền", "nợ xấu", "bitcoin", "crypto", "forex", "lãi kép", "keygen", "mlm", "đa cấp", "buff like", "mua like", "mua follow", "tăng like", "tăng follow", "18+"],
+      "cho_phep": []
+    },
+    {
+      "ten": "Từ về bệnh", "muc": "xem",
+      "goi_y": "Chỉ dùng trong cảnh báo hoặc lời khuyên đi khám. Không gắn với công dụng sản phẩm.",
+      "tu": ["huyết áp", "tiểu đường", "ung thư", "covid", "triệu chứng", "bệnh lý", "điều trị", "phẫu thuật", "vaccine", "mỡ máu", "gan nhiễm mỡ", "viêm phụ khoa", "vàng da", "rôm sảy", "hậu sản", "sản dịch", "ivf", "iui"],
+      "cho_phep": ["không (nên )?(dùng|uống|tắm|xông|ngâm|chườm|thoa)", "chống chỉ định", "đi khám", "khám ngay", "(nên|cần|phải) (đi )?khám", "hỏi (ý kiến )?bác sĩ", "không thay( thế)?", "đang điều trị"],
+      "van_bao_khi": ["(giúp|hỗ trợ|cải thiện|ổn định|ngừa|đẩy lùi|điều hòa|phòng)( [^ ,]+){0,4} {tu}"]
+    },
+    {
+      "ten": "Thuốc và người có chuyên môn", "muc": "xem",
+      "goi_y": "Không gọi sản phẩm là thuốc. Nhắc bác sĩ khi khuyên hỏi ý kiến hoặc ghi tên thật người duyệt bài.",
+      "tu": ["thuốc", "dược phẩm", "thực phẩm chức năng", "tpcn", "bác sĩ", "y khoa", "phòng khám"],
+      "cho_phep": ["không phải( là)? (thuốc|dược phẩm|thực phẩm chức năng)", "không thay( thế)?", "(đang|khi) (dùng|uống) thuốc", "(hỏi|tham khảo|theo)( ý kiến)?( của)? bác sĩ", "bác sĩ( [^ ]+){0,3} duyệt", "duyệt( nội dung| chuyên môn)?( bởi)?:? bác sĩ"]
+    },
+    {
+      "ten": "Chất và vấn đề da, tóc", "muc": "xem",
+      "goi_y": "Được ghi khi là thành phần có trên nhãn. Không gắn với kết quả làm đẹp.",
+      "tu": ["vitamin", "collagen", "nám da", "tàn nhang", "rụng tóc", "tăng cân"],
+      "cho_phep": ["thành phần", "vitamin e"],
+      "van_bao_khi": ["(giúp|hỗ trợ|cải thiện|ngừa|giảm|hết|mờ)( [^ ,]+){0,4} {tu}"]
+    },
+    {
+      "ten": "Lời hứa và ưu đãi", "muc": "xem",
+      "goi_y": "Chỉ dùng khi shop làm đúng như vậy và ghi điều kiện ngay cạnh.",
+      "tu": ["cam kết", "đảm bảo", "chắc chắn", "miễn phí", "không mất phí", "hoàn tiền", "flash sale"],
+      "cho_phep": ["(miễn phí|hoàn tiền).*(\\d+ ?(ngày|km|đ|k|nghìn)|đơn từ|hàng lỗi|điều kiện)", "(\\d+ ?(ngày|km|đ|k|nghìn)|đơn từ|hàng lỗi|điều kiện).*(miễn phí|hoàn tiền)", "chính sách (đổi trả|hoàn tiền|giao hàng)", "không (cam kết|đảm bảo|chắc chắn)", "nếu không chắc chắn"]
+    },
+    {
+      "ten": "Cần bằng chứng của shop", "muc": "xem",
+      "goi_y": "Chỉ dùng khi có giấy tờ hoặc xác nhận. Xem ho-so-san-pham.md.",
+      "tu": ["số 1", "số một", "tốt nhất", "duy nhất", "hàng đầu", "100 tự nhiên", "100 thiên nhiên", "không cồn", "giấy công bố", "phụ sản hà nội", "đạt giải", "giải thưởng", "gia truyền"],
+      "cho_phep": ["tốt nhất (là |nên |trong |trước )"]
+    }
+  ],
+  "duoc_dung_tren_web": {
+    "Kênh liên hệ và tên nền tảng": ["facebook", "fb", "meta", "instagram", "tiktok", "youtube", "google", "zalo", "tài khoản facebook", "nick facebook", "google ads", "inbox", "inbox ngay", "link bio"],
+    "Thao tác và cách nói thường ngày": ["click vào", "bấm vào", "đặt lịch", "đặt lịch thông minh", "người lớn", "làm tại nhà", "mỹ phẩm", "lừa", "lừa đảo", "kèo", "giảm vía", "spam", "hack", "crack", "coin", "seeding", "tự động hóa"],
+    "Bán sỉ, tuyển người": ["đầu tư", "thu nhập", "lãi suất", "lương cao", "tuyển dụng", "tuyển gấp", "tuyển số lượng lớn"]
+  }
+}

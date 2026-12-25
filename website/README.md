@@ -1,0 +1,25 @@
+# Web Thảo Mộc Xanh Nam Phú
+
+- Dựng web: `node build.mjs` (kết quả trong `dist/`)
+- Xem trên máy: `node xem.mjs`, mở http://localhost:4321
+- Giá và phân loại: `noi-dung/san-pham.mjs`
+- Nội dung trang sản phẩm: `noi-dung/chi-tiet.mjs` (thêm `trang` cho món đó trong `san-pham.mjs`)
+- Các trang khác: `noi-dung/trang.mjs`
+- Tên miền, page Facebook, link nhận đơn: `cau-hinh.mjs`
+- Nối Google Sheet: `google-sheet/HUONG-DAN.md`
+- Giao diện: `giao-dien.css`. Bản sáng, bo góc, ảnh hình lá (25/12/2026) thay cho kiểu nhãn đặc trong `design-system/`, vì chủ shop thấy kiểu cũ hơi cổ điển.
+
+## Đưa lên Firebase Hosting
+
+Cấu hình nằm trong `firebase.json`: thư mục đưa lên là `dist/`, link luôn có `/` ở cuối, kèm thời gian nhớ đệm và header bảo mật. Mọi lệnh chạy trong thư mục `website/`.
+
+1. Lần đầu: `firebase login`, rồi `firebase use --add` để chọn project. Lệnh này tạo `.firebaserc`, nên commit.
+2. Xem thử như trên Firebase: `node build.mjs`, rồi `firebase emulators:start --only hosting`, mở http://localhost:5000
+3. Đưa lên link tạm để kiểm tra: `firebase hosting:channel:deploy thu`
+4. Chạy thật: điền `tenMien`, `linkNhanDon`, đổi `choGoogleVao: true` trong `cau-hinh.mjs`, rồi `firebase deploy --only hosting`
+
+- Lệnh deploy tự chạy `node build.mjs` trước. Nếu đã bật `choGoogleVao` mà thiếu tên miền hoặc link nhận đơn thì dừng, không đưa lên.
+- Mỗi lần deploy xong, commit `ngay-sua.json` (ngày sửa từng trang cho sitemap).
+- Gắn tên miền trong Firebase Console > Hosting. Chọn một bản chính (có hoặc không có www), bản còn lại đặt chuyển hướng về bản chính. `tenMien` phải trùng bản chính.
+- Ảnh được trình duyệt nhớ 7 ngày. Thay ảnh thì nên đặt tên file mới để khách thấy ngay. File `.js` tự có mã phiên bản. Font được nhớ 1 năm, đổi font phải đổi tên file.
+- Lên tên miền xong: gửi `/sitemap.xml` trong Google Search Console và Bing Webmaster Tools.
