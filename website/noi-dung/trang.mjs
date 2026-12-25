@@ -123,7 +123,13 @@ export default ({ cfg, linkZalo, linkMess }) => {
   <p>Shop cũng <a href="/ban-si-gia-cong/">bán sỉ thảo mộc và nhận gia công</a> nghiền, đóng túi lọc.</p>
   <a class="nut nut-vien" href="/gioi-thieu/">Tìm hiểu về shop</a></div>
   <div class="hai-anh">${anh('buoi-lam-hang', 670, 812, 'Các mẹt lá tươi, vỏ bưởi và túi thảo mộc đã buộc trong một buổi làm hàng', { sizes: '(max-width:48rem) 60vw, 20rem' })}${anh('cam-la-kho', 755, 600, 'Bàn tay cầm lát vỏ khô trên đống lá xông đã phơi', { sizes: '(max-width:48rem) 40vw, 14rem' })}</div></div></section>
-<section class="muc-nhom"><div class="khung"><nav class="chon-nhom" aria-labelledby="tim-cho-ai"><h2 id="tim-cho-ai">Chọn theo nhu cầu</h2><ul class="nhom">${nhom.map(n => `<li><a href="/${n.id}/"><img src="/anh/the/${n.anh}.webp" width="480" height="480" alt="" loading="lazy">${n.ten}</a></li>`).join('')}</ul></nav></div></section>
+<section class="muc-nhom"><div class="khung bo-chon">
+  <div class="chon-ai"><h2 id="tim-cho-ai">Chọn <span>theo nhu cầu</span></h2>
+  <div class="ds-ai" role="radiogroup" aria-labelledby="tim-cho-ai">${nhom.map((n, i) => `<label><input class="an-chu" type="radio" name="tim-cho" value="${n.id}"${i ? '' : ' checked'}><b>${n.ten}</b><span>${n.tomTat}</span></label>`).join('')}</div></div>
+  <div class="ds-goi-y">${nhom.map(n => `<div class="bang-chon" data-cho="${n.id}" role="group" aria-label="Gợi ý: ${n.ten}"><ul style="--so:${n.chon.length}">${n.chon.map(([can, id, cach]) => {
+    const sp = sanPham.find(x => x.id === id), { nhieu, thapNhat } = cachMua(sp);
+    return `<li><img src="/anh/the/${id}.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><div><h3>${can}</h3><a href="${sp.trang || `/${n.id}/`}">${sp.ten}</a><p>${cach}</p></div><p class="gia">${nhieu ? '<small>Từ </small>' : ''}${vnd(thapNhat)}</p></li>`;
+  }).join('')}</ul><div class="chan-goi-y"><p>${n.gioiThieu}</p><a class="nut" href="/${n.id}/">Xem nhóm ${n.ten}</a></div></div>`).join('')}</div></div></section>
 <section class="hoi-cuoi">${song}<div class="khung hoi"><div><h2>Câu hỏi <span>thường gặp</span></h2><p class="dan">Chưa thấy câu trả lời hoặc chưa biết chọn sản phẩm nào? Nhắn shop qua Zalo ${cfg.zalo}.</p>
   <p class="hang-nut"><a class="nut" href="/cua-hang/">Xem tất cả sản phẩm</a><a class="nut nut-vien" href="${linkZalo}">Hỏi shop qua Zalo</a></p></div>
   <div>${[
